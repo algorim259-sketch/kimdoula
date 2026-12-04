@@ -98,12 +98,23 @@ nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px m
 .sess em{font-style:normal;font-weight:700;color:var(--vio);font-size:14px}
 .sess[aria-pressed=true]{border-color:var(--vio);box-shadow:inset 0 0 0 1px var(--vio)}
 .sess[disabled]{opacity:.45;cursor:not-allowed}
-.revs{columns:3 300px;column-gap:20px;margin-top:28px}
-.rev{break-inside:avoid;margin:0 0 20px;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:22px 22px 18px;position:relative}
-.rev::before{content:"C";position:absolute;inset-block-start:-6px;inset-inline-start:16px;font:400 64px/1 "DM Serif Display",serif;color:var(--vio);opacity:.35}
-.rev p{margin:10px 0 12px;font-size:17px}
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:28px;align-items:start}
+.rev{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:34px 22px 18px;position:relative}
+.rev::before{content:"“";position:absolute;inset-block-start:-6px;inset-inline-start:16px;font:400 64px/1 "DM Serif Display",serif;color:var(--vio);opacity:.35}
+.rev p{margin:0 0 12px;font-size:17px}
 .rev footer{background:none;color:var(--mute);font-size:14px;padding:0}
 .reviews{background:linear-gradient(160deg,var(--soft),var(--lilac))}
+.tabbar{display:none}
+@media(max-width:760px){
+.pane:not(.on){display:none!important}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+.tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;inset-inline:0;top:auto;bottom:0;z-index:6;backdrop-filter:none;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabbar button{display:grid;justify-items:center;gap:2px;min-height:62px;padding:8px 2px;border:0;background:none;color:var(--mute);font:600 12px Assistant,sans-serif;cursor:pointer}
+.tabbar svg{width:24px;height:24px}
+.tabbar button[aria-current=true]{color:var(--vio)}
+.tabbar button[aria-current=true] svg{background:var(--pink);border-radius:999px;padding:2px 10px;width:44px;box-sizing:content-box;margin-inline:-10px}
+nav .btn{display:none}
+}
 form{display:grid;gap:12px;align-content:start}
 label{display:grid;gap:4px;font-weight:600;font-size:15px}
 input,textarea{font:16px Assistant,sans-serif;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
@@ -150,7 +161,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <a class="btn" href="#booking" data-i="nBook">Réserver</a>
 </div></nav>
 
-<header class="hero band" id="top"><div class="wrap">
+<header class="hero band pane" data-p="home" id="top"><div class="wrap">
   <div>
     <span class="where" data-i="where">Doula à Netanya et dans le Centre</span>
     <h1 data-i="h1">Je t'aide à kiffer ton accouchement</h1>
@@ -188,14 +199,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </svg></div>
 </div></header>
 
-<section class="band" id="services"><div class="wrap">
+<section class="band pane" data-p="serv" id="services"><div class="wrap">
   <h2 data-i="sT">Ce que je te propose</h2>
   <p class="lead" data-i="sP">Quatre façons de t'accompagner, avant, pendant et après la naissance. Chaque rencontre commence par un temps d'écoute.</p>
   <div class="grid4" id="cards"></div>
   <p class="note" data-i="sN">Tarifs indicatifs, à confirmer par Kim.</p>
 </div></section>
 
-<section class="about band" id="about"><div class="wrap">
+<section class="about band pane" data-p="home" id="about"><div class="wrap">
   <div class="portrait" data-i="aPh">Photo de Kim à ajouter ici</div>
   <div>
     <h2 data-i="aT">Qui suis-je ?</h2>
@@ -212,13 +223,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </div></section>
 
-<section class="reviews band" id="avis"><div class="wrap">
+<section class="reviews band pane" data-p="rev" id="avis"><div class="wrap">
   <h2 data-i="rT">Vos retours</h2>
   <p class="lead" data-i="rP">Des messages reçus après l'accouchement, partagés par Kim sur Instagram.</p>
   <div class="revs" id="revs"></div>
 </div></section>
 
-<section class="book band" id="booking"><div class="wrap">
+<section class="book band pane" data-p="book" id="booking"><div class="wrap">
   <h2 data-i="bT">Réserver un rendez-vous</h2>
   <p class="lead" data-i="bP">Choisis un service, un jour et une heure. Kim te confirme par WhatsApp.</p>
   <div class="panel">
@@ -245,19 +256,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </div></section>
 
-<section class="shop band" id="shop"><div class="wrap">
+<section class="shop band pane" data-p="shop" id="shop"><div class="wrap">
   <h2 data-i="pT">La boutique</h2>
   <p class="lead" data-i="pP">Les produits que je conseille pour la grossesse, la naissance et bébé, livrés directement chez toi.</p>
   <div class="prods" id="prods"></div>
   <p class="note" data-i="pN">Emplacements d'exemple : les vrais produits, photos et prix seront ajoutés plus tard.</p>
 </div></section>
 
-<section class="band faq"><div class="wrap two">
+<section class="band faq pane" data-p="serv" id="faq"><div class="wrap two">
   <div><h2 data-i="qT">Questions fréquentes</h2><p class="lead" data-i="qP">Tu ne trouves pas ta réponse ? Écris-moi.</p></div>
   <div id="faq"></div>
 </div></section>
 
-<section class="contact band" id="contact" style="background:var(--soft)"><div class="wrap two">
+<section class="contact band pane" data-p="home" id="contact" style="background:var(--soft)"><div class="wrap two">
   <div><h2 data-i="cT">On en parle ?</h2><p class="lead" data-i="cP">Le premier échange est offert : 20 minutes pour faire connaissance et voir si on est faites pour cheminer ensemble.</p><a class="btn" href="#booking" data-i="nBook">Réserver</a></div>
   <div>
     <a class="row" href="https://www.instagram.com/doula_kim/" target="_blank" rel="noopener">Instagram <span>@doula_kim</span></a>
@@ -268,14 +279,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </div></section>
 
+<nav class="tabbar" aria-label="Onglets">
+  <button type="button" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i="tHome">Accueil</span></button>
+  <button type="button" data-tab="serv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i="tServ">Services</span></button>
+  <button type="button" data-tab="rev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10H9l-4 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i="tRev">Avis</span></button>
+  <button type="button" data-tab="book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v14H5zM5 10h14M9 4v4M15 4v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i="tBook">Réserver</span></button>
+  <button type="button" data-tab="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7zM9 8a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i="tShop">Boutique</span></button>
+</nav>
 <footer class="band"><div class="wrap"><span>© 2026 Kim Altit Doula</span><span data-i="ft">Doula, préparation à l'accouchement, massage grossesse et rebozo · Netanya et le Centre</span></div></footer>
 
 <script>
 {
 const T={
 fr:{},
-he:{nRev:"המלצות",rT:"מה אומרות עליי",rP:"הודעות שקיבלתי אחרי לידה, ששותפו באינסטגרם. תורגמו מצרפתית.",nServices:"שירותים",nAbout:"מי אני",nShop:"חנות",nContact:"צור קשר",nBook:"לקביעת תור",where:"דולה בנתניה ובמרכז",h1:"אני כאן כדי שתיהני מהלידה שלך",hp:"ליווי דולה, הכנה ללידה, עיסוי בהריון וריבוזו אחרי לידה. כדי לעבור את ההריון והלידה בביטחון.",hc1:"לקביעת פגישה",hc2:"למחירים",f1:"דרכים ללוות אותך",f2:"בשפה שלך",sT:"מה אני מציעה",sP:"ארבע דרכים ללוות אותך, לפני, במהלך ואחרי הלידה. כל מפגש מתחיל בהקשבה.",sN:"מחירים לדוגמה, לאישור של קים.",aPh:"כאן תבוא תמונה של קים",aT:"מי אני?",aP1:"שמי קים אלטית, ואני דולה בנתניה ובמרכז. התפקיד שלי: להיות לצדך, לתת מידע ולהרגיע, כדי שהלידה שלך תהיה חוויה יפה.",aP2:"טקסט שקים תשלים: הדרך שלה, ההכשרות, למה בחרה להיות דולה ומה מייחד אותה.",st1:"הריון",st1d:"מפגשים, עיסויים, הכנה",st2:"לידה",st2d:"נוכחות רציפה, TENS, היפנוזה, ריבוזו",st3:"אחרי",st3d:"ריבוזו אחרי לידה, מנוחה, הנקה",podT:"הפודקאסט שלי: Parlons maman",tipsT:"הטיפים שלי באינסטגרם:",bT:"קביעת פגישה",bP:"בחרי שירות, יום ושעה. קים תאשר בוואטסאפ.",b1:"1. השירות",b2:"2. היום",b3:"3. השעה",b4:"4. הפרטים שלך",fN:"שם מלא",fP:"טלפון (וואטסאפ)",fW:"שבוע הריון (אם ידוע)",fM:"הודעה לקים",fS:"שליחת הבקשה",bN:"גרסת הדגמה: השעות ותאריכי הסדרות הם דוגמה ושום בקשה עוד לא נשלחת.",pT:"החנות",pP:"המוצרים שאני ממליצה עליהם להריון, ללידה ולתינוק, עם משלוח עד הבית.",pN:"מקומות לדוגמה: המוצרים, התמונות והמחירים האמיתיים יתווספו בהמשך.",qT:"שאלות נפוצות",qP:"לא מצאת תשובה? כתבי לי.",cT:"נדבר?",cP:"השיחה הראשונה במתנה: 20 דקות להכיר ולראות אם מתאים לנו ללכת יחד.",cN:"מענה בוואטסאפ או בהודעה פרטית באינסטגרם.",ft:"דולה, הכנה ללידה, עיסוי בהריון וריבוזו · נתניה והמרכז"},
-en:{nRev:"Reviews",rT:"Your words",rP:"Messages received after the birth, shared by Kim on Instagram. Translated from French.",nServices:"Services",nAbout:"About me",nShop:"Shop",nContact:"Contact",nBook:"Book",where:"Doula in Netanya and central Israel",h1:"I help you love your birth",hp:"Doula support, birth preparation classes, pregnancy massage and postpartum rebozo. To live your pregnancy and birth with confidence.",hc1:"Book a session",hc2:"See prices",f1:"ways to support you",f2:"in your language",sT:"How I can help",sP:"Four ways to support you, before, during and after the birth. Every meeting starts with listening.",sN:"Sample prices, to be confirmed by Kim.",aPh:"Kim's photo goes here",aT:"Who am I?",aP1:"I'm Kim Altit, a doula in Netanya and central Israel. My role: to be by your side, inform and reassure you, so your birth becomes a beautiful moment.",aP2:"Text for Kim to complete: her journey, her training, why she became a doula and what makes her unique.",st1:"Pregnancy",st1d:"meetings, massage, preparation",st2:"Birth",st2d:"continuous support, TENS, hypnosis, rebozo",st3:"After",st3d:"postpartum rebozo, rest, breastfeeding",podT:"My podcast: Parlons maman",tipsT:"My free tips on Instagram:",bT:"Book an appointment",bP:"Choose a service, a day and a time. Kim confirms on WhatsApp.",b1:"1. Service",b2:"2. Day",b3:"3. Time",b4:"4. Your details",fN:"Full name",fP:"Phone (WhatsApp)",fW:"Week of pregnancy (if known)",fM:"A message for Kim",fS:"Send request",bN:"Demo version: time slots and course dates are examples and no request is sent yet.",pT:"The shop",pP:"The products I recommend for pregnancy, birth and baby, delivered to your door.",pN:"Sample spots: real products, photos and prices will be added later.",qT:"Questions",qP:"Can't find your answer? Write to me.",cT:"Shall we talk?",cP:"The first call is free: 20 minutes to get to know each other and see if we're a good fit.",cN:"Replies on WhatsApp or by Instagram DM.",ft:"Doula, birth preparation, pregnancy massage and rebozo · Netanya and central Israel"}
+he:{tHome:"בית",tServ:"שירותים",tRev:"המלצות",tBook:"תור",tShop:"חנות",nRev:"המלצות",rT:"מה אומרות עליי",rP:"הודעות שקיבלתי אחרי לידה, ששותפו באינסטגרם. תורגמו מצרפתית.",nServices:"שירותים",nAbout:"מי אני",nShop:"חנות",nContact:"צור קשר",nBook:"לקביעת תור",where:"דולה בנתניה ובמרכז",h1:"אני כאן כדי שתיהני מהלידה שלך",hp:"ליווי דולה, הכנה ללידה, עיסוי בהריון וריבוזו אחרי לידה. כדי לעבור את ההריון והלידה בביטחון.",hc1:"לקביעת פגישה",hc2:"למחירים",f1:"דרכים ללוות אותך",f2:"בשפה שלך",sT:"מה אני מציעה",sP:"ארבע דרכים ללוות אותך, לפני, במהלך ואחרי הלידה. כל מפגש מתחיל בהקשבה.",sN:"מחירים לדוגמה, לאישור של קים.",aPh:"כאן תבוא תמונה של קים",aT:"מי אני?",aP1:"שמי קים אלטית, ואני דולה בנתניה ובמרכז. התפקיד שלי: להיות לצדך, לתת מידע ולהרגיע, כדי שהלידה שלך תהיה חוויה יפה.",aP2:"טקסט שקים תשלים: הדרך שלה, ההכשרות, למה בחרה להיות דולה ומה מייחד אותה.",st1:"הריון",st1d:"מפגשים, עיסויים, הכנה",st2:"לידה",st2d:"נוכחות רציפה, TENS, היפנוזה, ריבוזו",st3:"אחרי",st3d:"ריבוזו אחרי לידה, מנוחה, הנקה",podT:"הפודקאסט שלי: Parlons maman",tipsT:"הטיפים שלי באינסטגרם:",bT:"קביעת פגישה",bP:"בחרי שירות, יום ושעה. קים תאשר בוואטסאפ.",b1:"1. השירות",b2:"2. היום",b3:"3. השעה",b4:"4. הפרטים שלך",fN:"שם מלא",fP:"טלפון (וואטסאפ)",fW:"שבוע הריון (אם ידוע)",fM:"הודעה לקים",fS:"שליחת הבקשה",bN:"גרסת הדגמה: השעות ותאריכי הסדרות הם דוגמה ושום בקשה עוד לא נשלחת.",pT:"החנות",pP:"המוצרים שאני ממליצה עליהם להריון, ללידה ולתינוק, עם משלוח עד הבית.",pN:"מקומות לדוגמה: המוצרים, התמונות והמחירים האמיתיים יתווספו בהמשך.",qT:"שאלות נפוצות",qP:"לא מצאת תשובה? כתבי לי.",cT:"נדבר?",cP:"השיחה הראשונה במתנה: 20 דקות להכיר ולראות אם מתאים לנו ללכת יחד.",cN:"מענה בוואטסאפ או בהודעה פרטית באינסטגרם.",ft:"דולה, הכנה ללידה, עיסוי בהריון וריבוזו · נתניה והמרכז"},
+en:{tHome:"Home",tServ:"Services",tRev:"Reviews",tBook:"Book",tShop:"Shop",nRev:"Reviews",rT:"Your words",rP:"Messages received after the birth, shared by Kim on Instagram. Translated from French.",nServices:"Services",nAbout:"About me",nShop:"Shop",nContact:"Contact",nBook:"Book",where:"Doula in Netanya and central Israel",h1:"I help you love your birth",hp:"Doula support, birth preparation classes, pregnancy massage and postpartum rebozo. To live your pregnancy and birth with confidence.",hc1:"Book a session",hc2:"See prices",f1:"ways to support you",f2:"in your language",sT:"How I can help",sP:"Four ways to support you, before, during and after the birth. Every meeting starts with listening.",sN:"Sample prices, to be confirmed by Kim.",aPh:"Kim's photo goes here",aT:"Who am I?",aP1:"I'm Kim Altit, a doula in Netanya and central Israel. My role: to be by your side, inform and reassure you, so your birth becomes a beautiful moment.",aP2:"Text for Kim to complete: her journey, her training, why she became a doula and what makes her unique.",st1:"Pregnancy",st1d:"meetings, massage, preparation",st2:"Birth",st2d:"continuous support, TENS, hypnosis, rebozo",st3:"After",st3d:"postpartum rebozo, rest, breastfeeding",podT:"My podcast: Parlons maman",tipsT:"My free tips on Instagram:",bT:"Book an appointment",bP:"Choose a service, a day and a time. Kim confirms on WhatsApp.",b1:"1. Service",b2:"2. Day",b3:"3. Time",b4:"4. Your details",fN:"Full name",fP:"Phone (WhatsApp)",fW:"Week of pregnancy (if known)",fM:"A message for Kim",fS:"Send request",bN:"Demo version: time slots and course dates are examples and no request is sent yet.",pT:"The shop",pP:"The products I recommend for pregnancy, birth and baby, delivered to your door.",pN:"Sample spots: real products, photos and prices will be added later.",qT:"Questions",qP:"Can't find your answer? Write to me.",cT:"Shall we talk?",cP:"The first call is free: 20 minutes to get to know each other and see if we're a good fit.",cN:"Replies on WhatsApp or by Instagram DM.",ft:"Doula, birth preparation, pregnancy massage and rebozo · Netanya and central Israel"}
 };
 document.querySelectorAll('[data-i]').forEach(e=>{T.fr[e.dataset.i]=e.textContent});
 const X={
@@ -368,8 +386,18 @@ function setLang(l){
  $("ok").hidden=true;render();
  try{localStorage.setItem("kd-lang",l)}catch(e){}
 }
+const mq=matchMedia("(max-width:760px)");
+function showTab(t,scroll){
+ document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.dataset.p===t));
+ document.querySelectorAll(".tabbar button").forEach(b=>b.setAttribute("aria-current",b.dataset.tab===t));
+ if(scroll&&mq.matches)scrollTo(0,0);
+}
+function tabOf(id){const el=id&&document.getElementById(id);const p=el&&el.closest(".pane");return p?p.dataset.p:null}
 document.addEventListener("click",e=>{
  const b=e.target.closest("button,a");if(!b)return;
+ if(b.dataset.tab){showTab(b.dataset.tab,true);return}
+ const h=b.getAttribute("href");
+ if(h&&h[0]==="#"&&mq.matches){const t=tabOf(h.slice(1));if(t){const cur=document.querySelector(".pane.on");if(!cur||cur.dataset.p!==t){showTab(t,false);setTimeout(()=>document.getElementById(h.slice(1)).scrollIntoView(),0)}}}
  if(b.dataset.l)setLang(b.dataset.l);
  else if(b.dataset.s){sel.s=b.dataset.s;sel.slot=null;render()}
  else if(b.dataset.d){sel.day=+b.dataset.d;sel.slot=null;render()}
@@ -385,6 +413,7 @@ $("form").addEventListener("submit",e=>{
 });
 let start="fr";try{start=localStorage.getItem("kd-lang")||"fr"}catch(e){}
 sel.day=days.findIndex(d=>d.getDay()!==6);
+showTab(tabOf(location.hash.slice(1))||"home",false);
 setLang(T[start]?start:"fr");
 }
 </script>
