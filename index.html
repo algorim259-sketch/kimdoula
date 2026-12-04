@@ -90,6 +90,13 @@ nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px m
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
 .slot{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Assistant,sans-serif;cursor:pointer;font-variant-numeric:tabular-nums}
 .slot[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sessions{display:grid;gap:10px;margin-bottom:18px}
+.sess{display:grid;gap:2px;text-align:start;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px Assistant,sans-serif;cursor:pointer}
+.sess b{font-size:16px}
+.sess span{color:var(--mute);font-size:15px}
+.sess em{font-style:normal;font-weight:700;color:var(--vio);font-size:14px}
+.sess[aria-pressed=true]{border-color:var(--vio);box-shadow:inset 0 0 0 1px var(--vio)}
+.sess[disabled]{opacity:.45;cursor:not-allowed}
 form{display:grid;gap:12px;align-content:start}
 label{display:grid;gap:4px;font-weight:600;font-size:15px}
 input,textarea{font:16px Assistant,sans-serif;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
@@ -204,9 +211,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div>
       <p class="step" data-i="b1">1. Le service</p>
       <div class="svc" id="svc"></div>
-      <p class="step" data-i="b2">2. Le jour</p>
+      <p class="step" id="lbl2">2. Le jour</p>
       <div class="days" id="days"></div>
-      <p class="step" data-i="b3">3. L'heure</p>
+      <p class="step" id="lbl3">3. L'heure</p>
       <div class="slots" id="slots"></div>
     </div>
     <form id="form" novalidate>
@@ -219,7 +226,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <p class="err" id="err" role="alert"></p>
       <button class="btn" type="submit" data-i="fS">Envoyer la demande</button>
       <div class="ok" id="ok" hidden></div>
-      <p class="note" data-i="bN">Version de démonstration : les créneaux sont des exemples et aucune demande n'est encore envoyée.</p>
+      <p class="note" data-i="bN">Version de démonstration : les créneaux et les dates de sessions sont des exemples. Aucune demande n'est encore envoyée.</p>
     </form>
   </div>
 </div></section>
@@ -242,8 +249,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <a class="row" href="https://www.instagram.com/doula_kim/" target="_blank" rel="noopener">Instagram <span>@doula_kim</span></a>
     <a class="row" href="https://www.instagram.com/parlons.maman/" target="_blank" rel="noopener">Podcast <span>@parlons.maman</span></a>
     <a class="row" href="https://www.threads.net/@doula_kim" target="_blank" rel="noopener">Threads <span>@doula_kim</span></a>
-    <a class="row" href="#contact">WhatsApp <span>050-000-0000</span></a>
-    <p class="note" data-i="cN">Le numéro WhatsApp est un exemple, à remplacer.</p>
+    <a class="row" href="https://wa.me/972584841313" target="_blank" rel="noopener">WhatsApp <span dir="ltr">058-484-1313</span></a>
+    <p class="note" data-i="cN">Réponse sur WhatsApp ou en message privé sur Instagram.</p>
   </div>
 </div></section>
 
@@ -253,14 +260,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 {
 const T={
 fr:{},
-he:{nServices:"שירותים",nAbout:"מי אני",nShop:"חנות",nContact:"צור קשר",nBook:"לקביעת תור",where:"דולה בנתניה ובמרכז",h1:"אני כאן כדי שתיהני מהלידה שלך",hp:"ליווי דולה, הכנה ללידה, עיסוי בהריון וריבוזו אחרי לידה. כדי לעבור את ההריון והלידה בביטחון.",hc1:"לקביעת פגישה",hc2:"למחירים",f1:"דרכים ללוות אותך",f2:"בשפה שלך",sT:"מה אני מציעה",sP:"ארבע דרכים ללוות אותך, לפני, במהלך ואחרי הלידה. כל מפגש מתחיל בהקשבה.",sN:"מחירים לדוגמה, לאישור של קים.",aPh:"כאן תבוא תמונה של קים",aT:"מי אני?",aP1:"שמי קים אלטית, ואני דולה בנתניה ובמרכז. התפקיד שלי: להיות לצדך, לתת מידע ולהרגיע, כדי שהלידה שלך תהיה חוויה יפה.",aP2:"טקסט שקים תשלים: הדרך שלה, ההכשרות, למה בחרה להיות דולה ומה מייחד אותה.",st1:"הריון",st1d:"מפגשים, עיסויים, הכנה",st2:"לידה",st2d:"נוכחות רציפה, TENS, היפנוזה, ריבוזו",st3:"אחרי",st3d:"ריבוזו אחרי לידה, מנוחה, הנקה",podT:"הפודקאסט שלי: Parlons maman",tipsT:"הטיפים שלי באינסטגרם:",bT:"קביעת פגישה",bP:"בחרי שירות, יום ושעה. קים תאשר בוואטסאפ.",b1:"1. השירות",b2:"2. היום",b3:"3. השעה",b4:"4. הפרטים שלך",fN:"שם מלא",fP:"טלפון (וואטסאפ)",fW:"שבוע הריון (אם ידוע)",fM:"הודעה לקים",fS:"שליחת הבקשה",bN:"גרסת הדגמה: השעות הן דוגמה ושום בקשה עוד לא נשלחת.",pT:"החנות",pP:"המוצרים שאני ממליצה עליהם להריון, ללידה ולתינוק, עם משלוח עד הבית.",pN:"מקומות לדוגמה: המוצרים, התמונות והמחירים האמיתיים יתווספו בהמשך.",qT:"שאלות נפוצות",qP:"לא מצאת תשובה? כתבי לי.",cT:"נדבר?",cP:"השיחה הראשונה במתנה: 20 דקות להכיר ולראות אם מתאים לנו ללכת יחד.",cN:"מספר הוואטסאפ הוא דוגמה, להחלפה.",ft:"דולה, הכנה ללידה, עיסוי בהריון וריבוזו · נתניה והמרכז"},
-en:{nServices:"Services",nAbout:"About me",nShop:"Shop",nContact:"Contact",nBook:"Book",where:"Doula in Netanya and central Israel",h1:"I help you love your birth",hp:"Doula support, birth preparation classes, pregnancy massage and postpartum rebozo. To live your pregnancy and birth with confidence.",hc1:"Book a session",hc2:"See prices",f1:"ways to support you",f2:"in your language",sT:"How I can help",sP:"Four ways to support you, before, during and after the birth. Every meeting starts with listening.",sN:"Sample prices, to be confirmed by Kim.",aPh:"Kim's photo goes here",aT:"Who am I?",aP1:"I'm Kim Altit, a doula in Netanya and central Israel. My role: to be by your side, inform and reassure you, so your birth becomes a beautiful moment.",aP2:"Text for Kim to complete: her journey, her training, why she became a doula and what makes her unique.",st1:"Pregnancy",st1d:"meetings, massage, preparation",st2:"Birth",st2d:"continuous support, TENS, hypnosis, rebozo",st3:"After",st3d:"postpartum rebozo, rest, breastfeeding",podT:"My podcast: Parlons maman",tipsT:"My free tips on Instagram:",bT:"Book an appointment",bP:"Choose a service, a day and a time. Kim confirms on WhatsApp.",b1:"1. Service",b2:"2. Day",b3:"3. Time",b4:"4. Your details",fN:"Full name",fP:"Phone (WhatsApp)",fW:"Week of pregnancy (if known)",fM:"A message for Kim",fS:"Send request",bN:"Demo version: time slots are examples and no request is sent yet.",pT:"The shop",pP:"The products I recommend for pregnancy, birth and baby, delivered to your door.",pN:"Sample spots: real products, photos and prices will be added later.",qT:"Questions",qP:"Can't find your answer? Write to me.",cT:"Shall we talk?",cP:"The first call is free: 20 minutes to get to know each other and see if we're a good fit.",cN:"The WhatsApp number is a sample, to be replaced.",ft:"Doula, birth preparation, pregnancy massage and rebozo · Netanya and central Israel"}
+he:{nServices:"שירותים",nAbout:"מי אני",nShop:"חנות",nContact:"צור קשר",nBook:"לקביעת תור",where:"דולה בנתניה ובמרכז",h1:"אני כאן כדי שתיהני מהלידה שלך",hp:"ליווי דולה, הכנה ללידה, עיסוי בהריון וריבוזו אחרי לידה. כדי לעבור את ההריון והלידה בביטחון.",hc1:"לקביעת פגישה",hc2:"למחירים",f1:"דרכים ללוות אותך",f2:"בשפה שלך",sT:"מה אני מציעה",sP:"ארבע דרכים ללוות אותך, לפני, במהלך ואחרי הלידה. כל מפגש מתחיל בהקשבה.",sN:"מחירים לדוגמה, לאישור של קים.",aPh:"כאן תבוא תמונה של קים",aT:"מי אני?",aP1:"שמי קים אלטית, ואני דולה בנתניה ובמרכז. התפקיד שלי: להיות לצדך, לתת מידע ולהרגיע, כדי שהלידה שלך תהיה חוויה יפה.",aP2:"טקסט שקים תשלים: הדרך שלה, ההכשרות, למה בחרה להיות דולה ומה מייחד אותה.",st1:"הריון",st1d:"מפגשים, עיסויים, הכנה",st2:"לידה",st2d:"נוכחות רציפה, TENS, היפנוזה, ריבוזו",st3:"אחרי",st3d:"ריבוזו אחרי לידה, מנוחה, הנקה",podT:"הפודקאסט שלי: Parlons maman",tipsT:"הטיפים שלי באינסטגרם:",bT:"קביעת פגישה",bP:"בחרי שירות, יום ושעה. קים תאשר בוואטסאפ.",b1:"1. השירות",b2:"2. היום",b3:"3. השעה",b4:"4. הפרטים שלך",fN:"שם מלא",fP:"טלפון (וואטסאפ)",fW:"שבוע הריון (אם ידוע)",fM:"הודעה לקים",fS:"שליחת הבקשה",bN:"גרסת הדגמה: השעות ותאריכי הסדרות הם דוגמה ושום בקשה עוד לא נשלחת.",pT:"החנות",pP:"המוצרים שאני ממליצה עליהם להריון, ללידה ולתינוק, עם משלוח עד הבית.",pN:"מקומות לדוגמה: המוצרים, התמונות והמחירים האמיתיים יתווספו בהמשך.",qT:"שאלות נפוצות",qP:"לא מצאת תשובה? כתבי לי.",cT:"נדבר?",cP:"השיחה הראשונה במתנה: 20 דקות להכיר ולראות אם מתאים לנו ללכת יחד.",cN:"מענה בוואטסאפ או בהודעה פרטית באינסטגרם.",ft:"דולה, הכנה ללידה, עיסוי בהריון וריבוזו · נתניה והמרכז"},
+en:{nServices:"Services",nAbout:"About me",nShop:"Shop",nContact:"Contact",nBook:"Book",where:"Doula in Netanya and central Israel",h1:"I help you love your birth",hp:"Doula support, birth preparation classes, pregnancy massage and postpartum rebozo. To live your pregnancy and birth with confidence.",hc1:"Book a session",hc2:"See prices",f1:"ways to support you",f2:"in your language",sT:"How I can help",sP:"Four ways to support you, before, during and after the birth. Every meeting starts with listening.",sN:"Sample prices, to be confirmed by Kim.",aPh:"Kim's photo goes here",aT:"Who am I?",aP1:"I'm Kim Altit, a doula in Netanya and central Israel. My role: to be by your side, inform and reassure you, so your birth becomes a beautiful moment.",aP2:"Text for Kim to complete: her journey, her training, why she became a doula and what makes her unique.",st1:"Pregnancy",st1d:"meetings, massage, preparation",st2:"Birth",st2d:"continuous support, TENS, hypnosis, rebozo",st3:"After",st3d:"postpartum rebozo, rest, breastfeeding",podT:"My podcast: Parlons maman",tipsT:"My free tips on Instagram:",bT:"Book an appointment",bP:"Choose a service, a day and a time. Kim confirms on WhatsApp.",b1:"1. Service",b2:"2. Day",b3:"3. Time",b4:"4. Your details",fN:"Full name",fP:"Phone (WhatsApp)",fW:"Week of pregnancy (if known)",fM:"A message for Kim",fS:"Send request",bN:"Demo version: time slots and course dates are examples and no request is sent yet.",pT:"The shop",pP:"The products I recommend for pregnancy, birth and baby, delivered to your door.",pN:"Sample spots: real products, photos and prices will be added later.",qT:"Questions",qP:"Can't find your answer? Write to me.",cT:"Shall we talk?",cP:"The first call is free: 20 minutes to get to know each other and see if we're a good fit.",cN:"Replies on WhatsApp or by Instagram DM.",ft:"Doula, birth preparation, pregnancy massage and rebozo · Netanya and central Israel"}
 };
 document.querySelectorAll('[data-i]').forEach(e=>{T.fr[e.dataset.i]=e.textContent});
 const X={
-fr:{free:"gratuit",min:"min",from:"dès",book:"Réserver",closed:"Shabbat",pick:"Choisis un service, un jour et une heure.",need:"Indique ton nom et ton téléphone.",sent:n=>`Merci ${n} ! Demande enregistrée (démo). Kim te répondra sur WhatsApp.`,soon:"Bientôt",nosl:"Choisis d'abord un jour."},
-he:{free:"חינם",min:"דק׳",from:"החל מ־",book:"לקביעת תור",closed:"שבת",pick:"בחרי שירות, יום ושעה.",need:"נא למלא שם וטלפון.",sent:n=>`תודה ${n}! הבקשה נרשמה (הדגמה). קים תחזור אלייך בוואטסאפ.`,soon:"בקרוב",nosl:"קודם בחרי יום."},
-en:{free:"free",min:"min",from:"from",book:"Book",closed:"Shabbat",pick:"Choose a service, a day and a time.",need:"Please give your name and phone.",sent:n=>`Thank you ${n}! Request saved (demo). Kim will reply on WhatsApp.`,soon:"Soon",nosl:"Pick a day first."}
+fr:{lday:"2. Le jour",lsess:"2. La session",left:n=>n===1?"1 place restante":n+" places restantes",full:"Complet",pickS:"Choisis une session.",free:"gratuit",min:"min",from:"dès",book:"Réserver",closed:"Shabbat",pick:"Choisis un service, un jour et une heure.",need:"Indique ton nom et ton téléphone.",sent:n=>`Merci ${n} ! Demande enregistrée (démo). Kim te répondra sur WhatsApp.`,soon:"Bientôt",nosl:"Choisis d'abord un jour."},
+he:{lday:"2. היום",lsess:"2. הסדרה",left:n=>n===1?"נשאר מקום אחד":"נשארו "+n+" מקומות",full:"מלא",pickS:"בחרי סדרה.",free:"חינם",min:"דק׳",from:"החל מ־",book:"לקביעת תור",closed:"שבת",pick:"בחרי שירות, יום ושעה.",need:"נא למלא שם וטלפון.",sent:n=>`תודה ${n}! הבקשה נרשמה (הדגמה). קים תחזור אלייך בוואטסאפ.`,soon:"בקרוב",nosl:"קודם בחרי יום."},
+en:{lday:"2. Day",lsess:"2. Course dates",left:n=>n===1?"1 place left":n+" places left",full:"Full",pickS:"Choose a course.",free:"free",min:"min",from:"from",book:"Book",closed:"Shabbat",pick:"Choose a service, a day and a time.",need:"Please give your name and phone.",sent:n=>`Thank you ${n}! Request saved (demo). Kim will reply on WhatsApp.`,soon:"Soon",nosl:"Pick a day first."}
 };
 const C='<circle cx="32" cy="32" r="28" fill="var(--pink)"/>';
 const S=[
@@ -269,10 +276,10 @@ const S=[
  d:{fr:"Je te suis pendant la grossesse, je suis là pendant tout l'accouchement et je reviens te voir après la naissance.",he:"אני מלווה אותך בהריון, נמצאת איתך לאורך כל הלידה וחוזרת לבקר אחריה.",en:"I follow you through pregnancy, stay with you throughout the birth and visit you again afterwards."},
  l:{fr:["Rencontres avant la naissance","Disponible 24h/24 en fin de grossesse","Massages, rebozo, TENS, hypnose"],he:["מפגשים לפני הלידה","זמינה 24/7 בסוף ההריון","עיסוי, ריבוזו, TENS, היפנוזה"],en:["Meetings before the birth","On call 24/7 at the end of pregnancy","Massage, rebozo, TENS, hypnosis"]},
  bookName:{fr:"Premier échange doula (gratuit)",he:"שיחת היכרות לליווי (חינם)",en:"First doula call (free)"}},
-{id:"c",dur:120,price:1200,unit:{fr:"le cycle",he:"לסדרה",en:"full course"},icon:C+'<circle cx="24" cy="26" r="6" fill="var(--sage)"/><circle cx="40" cy="26" r="6" fill="var(--vio)"/><path d="M14 48c2-10 18-10 20 0M30 48c2-10 18-10 20 0" stroke="var(--ink)" stroke-width="3" fill="none"/>',
+{id:"c",dur:"3 × 3-4 h",price:1200,unit:{fr:"la session (3 cours)",he:"לסדרה (3 מפגשים)",en:"per course (3 classes)"},icon:C+'<circle cx="24" cy="26" r="6" fill="var(--sage)"/><circle cx="40" cy="26" r="6" fill="var(--vio)"/><path d="M14 48c2-10 18-10 20 0M30 48c2-10 18-10 20 0" stroke="var(--ink)" stroke-width="3" fill="none"/>',
  t:{fr:"Préparation à l'accouchement",he:"הכנה ללידה",en:"Birth preparation"},
- d:{fr:"Des cours en couple pour comprendre les contractions, apprendre à respirer, bouger et faire équipe avec ton bébé le jour J.",he:"מפגשים לזוג להבנת הצירים, נשימה, תנועה ועבודת צוות עם התינוק ביום הלידה.",en:"Classes for couples to understand contractions, learn to breathe, move and team up with your baby on the day."},
- l:{fr:["Séances de 2 h","Respiration, positions, rôle du partenaire","En couple ou en petit groupe"],he:["מפגשים של שעתיים","נשימה, תנוחות, תפקיד בן הזוג","זוגי או בקבוצה קטנה"],en:["2-hour sessions","Breathing, positions, the partner's role","As a couple or in a small group"]}},
+ d:{fr:"La prépa de l'hôpital, ça ne suffit pas. Ici tu comprends ton corps et les étapes, tu apprends à gérer les contractions, respirer, bouger. Des outils concrets pour être maîtresse de ton accouchement, quel qu'il soit.",he:"ההכנה של בית החולים לא מספיקה. כאן תביני את הגוף ואת השלבים, תלמדי להתמודד עם הצירים, לנשום ולזוז. כלים מעשיים כדי להוביל את הלידה שלך, איך שלא תהיה.",en:"The hospital class isn't enough. Here you understand your body and the stages, learn to handle contractions, breathe and move. Real tools to own your birth, whatever it looks like."},
+ l:{fr:["3 cours de 3 à 4 h, en petit groupe","À Netanya ou sur Zoom (matin ou soir)","Viens avec ton mari, ta mère ou ta sœur","Cours d'allaitement facultatif inclus, avec @rebecca_maternite"],he:["3 מפגשים של 3–4 שעות, בקבוצה קטנה","בנתניה או בזום (בוקר או ערב)","אפשר להגיע עם בן הזוג, אמא או אחות","שיעור הנקה רשות כלול, עם ‎@rebecca_maternite"],en:["3 classes of 3 to 4 h, in a small group","In Netanya or on Zoom (morning or evening)","Bring your husband, mother or sister","Optional breastfeeding class included, with @rebecca_maternite"]}},
 {id:"m",dur:60,price:350,unit:{fr:"la séance",he:"למפגש",en:"per session"},icon:C+'<path d="M18 40c6-14 22-14 28 0" stroke="var(--vio)" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="24" cy="24" r="4" fill="var(--vio)"/><circle cx="40" cy="24" r="4" fill="var(--vio)"/>',
  t:{fr:"Massage grossesse",he:"עיסוי בהריון",en:"Pregnancy massage"},
  d:{fr:"Un massage adapté à ta grossesse pour soulager le dos, les jambes lourdes et t'offrir un vrai moment pour toi.",he:"עיסוי מותאם להריון, להקלה על הגב והרגליים הכבדות ולרגע אמיתי בשבילך.",en:"A massage adapted to your pregnancy to ease back pain and heavy legs, and give you real time for yourself."},
@@ -281,6 +288,12 @@ const S=[
  t:{fr:"Rebozo post-partum",he:"ריבוזו אחרי לידה",en:"Postpartum rebozo"},
  d:{fr:"Un soin traditionnel avec une écharpe, quelques semaines après la naissance, pour t'aider à te poser, te reposer et prendre soin de toi.",he:"טיפול מסורתי עם צעיף, כמה שבועות אחרי הלידה, כדי לעזור לך לנוח, להתחבר לעצמך ולהתאושש.",en:"A traditional care with a shawl, a few weeks after birth, to help you slow down, rest and take care of yourself."},
  l:{fr:["Quelques semaines après la naissance","Massage et enveloppement","Chez toi, au calme"],he:["כמה שבועות אחרי הלידה","עיסוי ועטיפה","אצלך, בשקט"],en:["A few weeks after birth","Massage and wrapping","At home, in peace"]}}
+];
+const SESS=[
+{id:"j",d:["2027-01-10","2027-01-17","2027-01-24"],m:{fr:"À Netanya",he:"בנתניה",en:"In Netanya"},left:2},
+{id:"zm",d:["2027-01-12","2027-01-19","2027-01-26"],m:{fr:"Zoom, le matin",he:"זום, בוקר",en:"Zoom, morning"},left:5},
+{id:"zs",d:["2027-01-13","2027-01-20","2027-01-27"],m:{fr:"Zoom, le soir",he:"זום, ערב",en:"Zoom, evening"},left:0},
+{id:"f",d:["2027-02-07","2027-02-14","2027-02-21"],m:{fr:"À Netanya",he:"בנתניה",en:"In Netanya"},left:6}
 ];
 const TIPS=[{fr:"Sac maternité",he:"תיק ללידה",en:"Hospital bag"},{fr:"Liste d'achats bébé",he:"רשימת קניות לתינוק",en:"Baby shopping list"},{fr:"Premiers secours bébé",he:"עזרה ראשונה לתינוק",en:"Baby first aid"},{fr:"Hypnose",he:"היפנוזה",en:"Hypnosis"},{fr:"TENS",he:"TENS",en:"TENS"},{fr:"Vos retours",he:"המלצות",en:"Reviews"}];
 const P=[
@@ -292,7 +305,10 @@ const P=[
 const Q=[
 {q:{fr:"C'est quoi, une doula ?",he:"מה זו דולה?",en:"What is a doula?"},a:{fr:"Une doula accompagne la future maman et son partenaire, avec un soutien émotionnel et pratique. Elle ne remplace ni la sage-femme ni le médecin : elle est là en plus, pour toi.",he:"דולה מלווה את האם ובן הזוג בתמיכה רגשית ומעשית. היא לא מחליפה את המיילדת או הרופא, אלא נמצאת שם בשבילך, בנוסף.",en:"A doula supports the mother-to-be and her partner, emotionally and practically. She doesn't replace the midwife or doctor: she's there for you, in addition."}},
 {q:{fr:"Tu te déplaces où ?",he:"לאן את מגיעה?",en:"Where do you work?"},a:{fr:"À Netanya et dans le Centre, chez toi, au cabinet ou à la maternité.",he:"בנתניה ובמרכז, אצלך בבית, בקליניקה או בחדר הלידה.",en:"In Netanya and central Israel: at your home, in the studio or at the hospital."}},
-{q:{fr:"À partir de quand réserver ?",he:"מתי כדאי להזמין?",en:"When should I book?"},a:{fr:"Pour l'accompagnement à la naissance, le plus tôt possible, idéalement avant 30 semaines. Les massages et les cours peuvent se réserver à tout moment.",he:"לליווי לידה, כמה שיותר מוקדם, רצוי לפני שבוע 30. עיסויים וקורסים אפשר להזמין בכל שלב.",en:"For birth support, as early as possible, ideally before 30 weeks. Massages and classes can be booked at any time."}},
+{q:{fr:"Je suis à 35 semaines, c'est trop tard pour la prépa ?",he:"אני בשבוע 35, מאוחר מדי להכנה ללידה?",en:"I'm 35 weeks, is it too late for classes?"},a:{fr:"Pas du tout ! Tant que tu n'as pas accouché, ce n'est pas trop tard. Mais plus tu commences tôt, plus tu as le temps d'intégrer, de réfléchir et de peaufiner ton projet de naissance.",he:"ממש לא! כל עוד לא ילדת, זה לא מאוחר. אבל ככל שמתחילים מוקדם יותר, יש יותר זמן להפנים, לחשוב ולדייק את תוכנית הלידה.",en:"Not at all! Until you've given birth, it's not too late. But the earlier you start, the more time you have to take it in and refine your birth plan."}},
+{q:{fr:"Je peux venir avec mon mari ?",he:"אפשר להגיע עם בן הזוג?",en:"Can my husband come?"},a:{fr:"Oui, et c'est même conseillé de venir au moins une fois avec la personne qui sera là le jour J (ton mari, ta mère, ta sœur…). Le but : qu'il devienne un peu ta doula de poche, qu'il sache comment respirer avec toi, te masser, te soutenir. Mari impliqué à l'accouchement = papa impliqué avec bébé.",he:"כן, ואפילו מומלץ להגיע לפחות פעם אחת עם מי שיהיה איתך ביום הלידה (בן הזוג, אמא, אחות…). המטרה: שיהיה קצת הדולה האישית שלך, שידע לנשום איתך, לעסות ולתמוך. בן זוג מעורב בלידה = אבא מעורב עם התינוק.",en:"Yes, it's even recommended to come at least once with the person who'll be there on the day (husband, mother, sister…). The goal: they become your pocket doula, knowing how to breathe with you, massage and support you."}},
+{q:{fr:"Je veux la péridurale, la prépa sert quand même ?",he:"אני רוצה אפידורל, ההכנה עדיין עוזרת?",en:"I want an epidural, are classes still useful?"},a:{fr:"Bien sûr ! Il y a tout un travail à faire avant de la recevoir, et même après il faut continuer (le bébé ne sortira pas tout seul parce que tu n'as plus mal). Connaître ton corps, comprendre les étapes, gérer les contractions : c'est précieux avec ou sans péri.",he:"בטח! יש עבודה לפני שמקבלים אותו, וגם אחרי צריך להמשיך (התינוק לא ייצא לבד רק כי כבר לא כואב). להכיר את הגוף, להבין את השלבים, להתמודד עם הצירים: זה חשוב עם או בלי אפידורל.",en:"Of course! There's work to do before you get it, and even after (the baby won't come out on its own just because it stopped hurting). Knowing your body and the stages is precious with or without an epidural."}},
+{q:{fr:"C'est utile seulement pour une première grossesse ?",he:"זה רלוונטי רק להריון ראשון?",en:"Is it only for a first pregnancy?"},a:{fr:"Pas du tout : tu changes, ton corps aussi, chaque naissance est différente. Beaucoup de choses ne sont pas intégrées la première fois, et beaucoup de femmes veulent vivre leur 2e accouchement autrement. Que ce soit ton 1er ou ton 23e !",he:"ממש לא: את משתנה, הגוף שלך גם, וכל לידה שונה. הרבה דברים לא נקלטים בפעם הראשונה, והרבה נשים רוצות לחוות את הלידה השנייה אחרת. בין אם זו הראשונה או העשרים ושלוש!",en:"Not at all: you change, your body too, every birth is different. Many things aren't taken in the first time, and many women want their 2nd birth to go differently."}},
 {q:{fr:"Comment payer ?",he:"איך משלמים?",en:"How do I pay?"},a:{fr:"Bit, virement ou espèces. Le paiement en ligne pourra être ajouté plus tard.",he:"ביט, העברה בנקאית או מזומן. תשלום אונליין יתווסף בהמשך.",en:"Bit, bank transfer or cash. Online payment can be added later."}}
 ];
 const LOC={fr:"fr-FR",he:"he-IL",en:"en-GB"};
@@ -305,13 +321,21 @@ function render(){
  const x=X[L];
  $("cards").innerHTML=S.map(s=>`<article class="card"><svg viewBox="0 0 64 64" aria-hidden="true">${s.icon}</svg><h3>${s.t[L]}</h3><p>${s.d[L]}</p><ul>${s.l[L].map(i=>`<li>${i}</li>`).join("")}</ul><div class="price"><span>${x.from}</span><b>${nf(s.price)}</b><span>${s.unit[L]}</span></div><a class="btn ghost" href="#booking" data-pick="${s.id}">${x.book}</a></article>`).join("");
  $("tips").innerHTML=TIPS.map(t=>`<a href="https://www.instagram.com/doula_kim/" target="_blank" rel="noopener">${t[L]}</a>`).join("");
- $("svc").innerHTML=S.map(s=>`<button type="button" class="chip" data-s="${s.id}" aria-pressed="${sel.s===s.id}">${(s.bookName||s.t)[L]}<span>${s.dur} ${x.min} · ${s.bookName?x.free:nf(s.price)}</span></button>`).join("");
+ $("svc").innerHTML=S.map(s=>`<button type="button" class="chip" data-s="${s.id}" aria-pressed="${sel.s===s.id}">${(s.bookName||s.t)[L]}<span>${typeof s.dur==="number"?s.dur+" "+x.min:s.dur} ·${s.bookName?x.free:nf(s.price)}</span></button>`).join("");
  const wd=new Intl.DateTimeFormat(LOC[L],{weekday:"short"}),mo=new Intl.DateTimeFormat(LOC[L],{month:"short"});
- $("days").innerHTML=days.map((d,i)=>{const sh=d.getDay()===6;return `<button type="button" class="day" data-d="${i}" ${sh?"disabled":""} aria-pressed="${sel.day===i}"><span>${sh?x.closed:wd.format(d)}</span><b>${d.getDate()}</b><span>${mo.format(d)}</span></button>`}).join("");
+ const isC=sel.s==="c";
+ $("lbl2").textContent=isC?x.lsess:x.lday;$("lbl3").hidden=isC;$("slots").hidden=isC;
+ $("days").className=isC?"sessions":"days";
+ if(isC){
+  const df=new Intl.DateTimeFormat(LOC[L],{day:"numeric",month:"short"});
+  $("days").innerHTML=SESS.map(v=>`<button type="button" class="sess" data-ss="${v.id}" ${v.left?"":"disabled"} aria-pressed="${sel.sess===v.id}"><b>${v.m[L]}</b><span>${v.d.map(d=>df.format(new Date(d+"T12:00"))).join(" · ")}</span><em>${v.left?x.left(v.left):x.full}</em></button>`).join("");
+ }else $("days").innerHTML=days.map((d,i)=>{const sh=d.getDay()===6;return `<button type="button" class="day" data-d="${i}" ${sh?"disabled":""} aria-pressed="${sel.day===i}"><span>${sh?x.closed:wd.format(d)}</span><b>${d.getDate()}</b><span>${mo.format(d)}</span></button>`}).join("");
  const sl=sel.day==null?[]:slotsFor(days[sel.day]);
  $("slots").innerHTML=sel.day==null?`<p class="note">${x.nosl}</p>`:sl.map(t=>`<button type="button" class="slot" data-t="${t}" aria-pressed="${sel.slot===t}">${t}</button>`).join("");
  const s=S.find(v=>v.id===sel.s);
- $("recap").innerHTML=sel.day!=null&&sel.slot?`<b>${(s.bookName||s.t)[L]}</b>${new Intl.DateTimeFormat(LOC[L],{weekday:"long",day:"numeric",month:"long"}).format(days[sel.day])} · ${sel.slot}`:x.pick;
+ const ss=SESS.find(v=>v.id===sel.sess);
+ if(isC)$("recap").innerHTML=ss?`<b>${s.t[L]}</b>${ss.m[L]} · ${ss.d.map(d=>new Intl.DateTimeFormat(LOC[L],{day:"numeric",month:"short"}).format(new Date(d+"T12:00"))).join(" · ")}`:x.pickS;
+ else $("recap").innerHTML=sel.day!=null&&sel.slot?`<b>${(s.bookName||s.t)[L]}</b>${new Intl.DateTimeFormat(LOC[L],{weekday:"long",day:"numeric",month:"long"}).format(days[sel.day])} · ${sel.slot}`:x.pick;
  $("prods").innerHTML=P.map(p=>`<div class="prod"><div class="img"><svg viewBox="0 0 100 100" aria-hidden="true">${p.svg}</svg></div><span class="tag">${x.soon}</span><b>${p.t[L]}</b><span>${p.c[L]}</span></div>`).join("");
  $("faq").innerHTML=Q.map((f,i)=>`<details ${i?"":"open"}><summary>${f.q[L]}</summary><p>${f.a[L]}</p></details>`).join("");
 }
@@ -328,11 +352,12 @@ document.addEventListener("click",e=>{
  else if(b.dataset.s){sel.s=b.dataset.s;sel.slot=null;render()}
  else if(b.dataset.d){sel.day=+b.dataset.d;sel.slot=null;render()}
  else if(b.dataset.t){sel.slot=b.dataset.t;render()}
+ else if(b.dataset.ss){sel.sess=b.dataset.ss;render()}
  else if(b.dataset.pick){sel.s=b.dataset.pick;sel.slot=null;render()}
 });
 $("form").addEventListener("submit",e=>{
  e.preventDefault();const x=X[L],n=$("fname").value.trim(),p=$("fphone").value.trim();
- if(sel.day==null||!sel.slot){$("err").textContent=x.pick;return}
+ if(sel.s==="c"?!sel.sess:(sel.day==null||!sel.slot)){$("err").textContent=sel.s==="c"?x.pickS:x.pick;return}
  if(!n||!p){$("err").textContent=x.need;return}
  $("err").textContent="";$("ok").hidden=false;$("ok").textContent=x.sent(n.split(" ")[0]);
 });
